@@ -1,0 +1,42 @@
+{
+  "LogReg": {
+    "clf__C": 1,
+    "clf__class_weight": "balanced",
+    "clf__l1_ratio": 1.0
+  },
+  "kNN": {
+    "clf__n_neighbors": 5,
+    "clf__weights": "uniform"
+  },
+  "GaussianNB": {
+    "clf__var_smoothing": 0.01
+  },
+  "CategoricalNB": {
+    "clf__alpha": 100.0,
+    "clf__min_categories": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      2,
+      12,
+      4,
+      8,
+      3,
+      3,
+      3,
+      3,
+      13,
+      6,
+      4
+    ],
+    "pre__num__bin__n_bins": 5
+  },
+  "_nb_choice": "CategoricalNB",
+  "_selection_metric": "mean 5-fold stratified CV macro-F1 on the training set"
+}

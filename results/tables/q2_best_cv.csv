@@ -1,0 +1,6 @@
+model,best hyperparameters,CV macro_f1,CV pr_auc,CV roc_auc,CV accuracy,n_configs
+Dummy (most_frequent),-,0.4702 ± 0.0000,0.1126 ± 0.0001,0.5000 ± 0.0000,0.8874 ± 0.0001,1
+LogReg,"C=1, class_weight=balanced, l1_ratio=1.0",0.6773 ± 0.0066,0.4439 ± 0.0163,0.7850 ± 0.0062,0.8329 ± 0.0048,24
+kNN,"n_neighbors=5, weights=uniform",0.6581 ± 0.0073,0.3156 ± 0.0070,0.7159 ± 0.0092,0.8920 ± 0.0012,16
+GaussianNB,var_smoothing=0.01,0.6805 ± 0.0065,0.3875 ± 0.0145,0.7684 ± 0.0058,0.8708 ± 0.0020,9
+CategoricalNB,"alpha=100.0, n_bins=5",0.7009 ± 0.0061,0.4159 ± 0.0153,0.7775 ± 0.0089,0.8687 ± 0.0030,40

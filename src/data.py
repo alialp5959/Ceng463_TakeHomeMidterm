@@ -59,3 +59,24 @@ def bank_xy(df: pd.DataFrame, include_duration: bool = False):
 
 def load_housing_raw() -> pd.DataFrame:
     return pd.read_csv(HOUSING_CSV)
+
+
+# Category vocabulary as documented by UCI (bank-additional-names.txt), with the
+# documented "unknown" level renamed to the pipeline's "missing" level. This is
+# schema knowledge, not something learned from data rows, so it can be used by
+# encoders that must know every level in advance (e.g. CategoricalNB).
+BANK_CATEGORY_SCHEMA = {
+    "job": ["admin.", "blue-collar", "entrepreneur", "housemaid", "management", "retired",
+            "self-employed", "services", "student", "technician", "unemployed"],
+    "marital": ["divorced", "married", "single"],
+    "education": ["basic.4y", "basic.6y", "basic.9y", "high.school", "illiterate",
+                  "professional.course", "university.degree"],
+    "default": ["no", "yes"],
+    "housing": ["no", "yes"],
+    "loan": ["no", "yes"],
+    "contact": ["cellular", "telephone"],
+    "month": ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"],
+    "day_of_week": ["mon", "tue", "wed", "thu", "fri"],
+    "poutcome": ["failure", "nonexistent", "success"],
+}
+BANK_CATEGORY_SCHEMA = {k: v + ["missing"] for k, v in BANK_CATEGORY_SCHEMA.items()}
