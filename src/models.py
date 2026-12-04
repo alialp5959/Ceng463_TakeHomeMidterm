@@ -67,3 +67,65 @@ def categorical_nb_min_categories(n_bins: int):
 def make_categorical_nb(n_bins: int = 10, **params):
     clf = CategoricalNB(min_categories=categorical_nb_min_categories(n_bins), **params)
     return Pipeline([("pre", make_categorical_preprocessor(n_bins)), ("clf", clf)])
+
+
+# ---------------------------------------------------------------------------
+# Tree-based models (Q4). Trees are invariant to monotone feature transforms,
+# so they use the "tree" preprocessor: median imputation (+ indicator), no
+# scaling, ordinal-coded categoricals.
+# ---------------------------------------------------------------------------
+from sklearn.ensemble import AdaBoostClassifier, GradientBoostingClassifier, RandomForestClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.utils._param_validation import StrOptions
+from sklearn.utils.class_weight import compute_sample_weight
+
+
+class BalancedGradientBoostingClassifier(GradientBoostingClassifier):
+    """GradientBoostingClassifier with a ``class_weight`` option.
+
+    sklearn's GradientBoostingClassifier has no ``class_weight`` parameter, only
+    ``sample_weight`` in ``fit``. This subclass turns ``class_weight="balanced"``
+    into per-row weights computed from the labels of the data passed to ``fit``
+    (i.e. the training fold), so it can be tuned like the other models.
+    """
+
+    _parameter_constraints = {**GradientBoostingClassifier._parameter_constraints,
+                              "class_weight": [None, StrOptions({"balanced"})]}
+
+    def __init__(self, *, n_estimators=100, learning_rate=0.1, max_depth=3, subsample=1.0,
+                 min_samples_leaf=1, class_weight=None, random_state=None):
+        super().__init__(n_estimators=n_estimators, learning_rate=learning_rate, max_depth=max_depth,
+                         subsample=subsample, min_samples_leaf=min_samples_leaf, random_state=random_state)
+        self.class_weight = class_weight
+
+    def fit(self, X, y, sample_weight=None):
+        if self.class_weight is not None:
+            w = compute_sample_weight(self.class_weight, y)
+            sample_weight = w if sample_weight is None else sample_weight * w
+        return super().fit(X, y, sample_weight=sample_weight)
+
+
+def make_tree(**params):
+    return Pipeline([("pre", make_bank_preprocessor("tree")),
+                     ("clf", DecisionTreeClassifier(random_state=SEED).set_params(**params))])
+
+
+def make_rf(**params):
+    clf = RandomForestClassifier(n_estimators=200, n_jobs=1, random_state=SEED)
+    return Pipeline([("pre", make_bank_preprocessor("tree")), ("clf", clf.set_params(**params))])
+
+
+def make_adaboost(**params):
+    """AdaBoost (SAMME) with a decision-tree base learner (stump by default).
+
+    Base-learner settings are reached as ``clf__estimator__max_depth`` and
+    ``clf__estimator__class_weight``.
+    """
+    clf = AdaBoostClassifier(estimator=DecisionTreeClassifier(max_depth=1, random_state=SEED),
+                             random_state=SEED)
+    return Pipeline([("pre", make_bank_preprocessor("tree")), ("clf", clf.set_params(**params))])
+
+
+def make_gb(**params):
+    clf = BalancedGradientBoostingClassifier(random_state=SEED)
+    return Pipeline([("pre", make_bank_preprocessor("tree")), ("clf", clf.set_params(**params))])
