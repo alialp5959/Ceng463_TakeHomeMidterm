@@ -57,8 +57,35 @@ def bank_xy(df: pd.DataFrame, include_duration: bool = False):
     return df[cols].copy(), df[TARGET].copy()
 
 
+HOUSING_TARGET = "median_house_value"
+HOUSING_CAP = 500_001          # the target is censored (top-coded) at this value
+HOUSING_RAW_NUMERIC = ["longitude", "latitude", "housing_median_age", "total_rooms", "total_bedrooms",
+                       "population", "households", "median_income"]
+HOUSING_RATIOS = ["rooms_per_household", "bedrooms_per_room", "population_per_household"]
+HOUSING_NUMERIC = HOUSING_RAW_NUMERIC + HOUSING_RATIOS
+HOUSING_CATEGORICAL = ["ocean_proximity"]
+
+
 def load_housing_raw() -> pd.DataFrame:
     return pd.read_csv(HOUSING_CSV)
+
+
+def clean_housing(df: pd.DataFrame) -> pd.DataFrame:
+    """Row-wise feature construction only (no fitted statistics, no target).
+
+    Per-household ratios are computed within each row. A missing
+    ``total_bedrooms`` stays missing in ``bedrooms_per_room`` and is imputed
+    later, inside the pipeline, from training data only.
+    """
+    df = df.copy()
+    df["rooms_per_household"] = df["total_rooms"] / df["households"]
+    df["bedrooms_per_room"] = df["total_bedrooms"] / df["total_rooms"]
+    df["population_per_household"] = df["population"] / df["households"]
+    return df
+
+
+def housing_xy(df: pd.DataFrame):
+    return df[HOUSING_NUMERIC + HOUSING_CATEGORICAL].copy(), df[HOUSING_TARGET].astype(float).copy()
 
 
 # Category vocabulary as documented by UCI (bank-additional-names.txt), with the

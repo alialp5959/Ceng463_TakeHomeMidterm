@@ -1,0 +1,8 @@
+,rows
+rooms_per_household > 20,69
+population_per_household > 20,10
+bedrooms_per_room > 0.6,22
+households < 5,12
+"target at cap (500,001)",965
+housing_median_age at cap (52),1273
+"median_income at max (15.0001, also top-coded)",51

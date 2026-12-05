@@ -55,3 +55,21 @@ def make_bank_preprocessor(kind: str = "linear", include_duration: bool = False)
         ],
         verbose_feature_names_out=False,
     )
+
+
+def make_housing_preprocessor(scale: bool = True, numeric=None):
+    """Median imputation (+ scaling) for numerics, one-hot for ocean_proximity.
+
+    ``handle_unknown="ignore"`` matters here: ISLAND has only 5 rows, so a
+    training fold may not contain it.
+    """
+    from src.data import HOUSING_CATEGORICAL, HOUSING_NUMERIC
+
+    num_steps = [("impute", SimpleImputer(strategy="median"))]
+    if scale:
+        num_steps.append(("scale", StandardScaler()))
+    return ColumnTransformer(
+        [("num", Pipeline(num_steps), numeric or HOUSING_NUMERIC),
+         ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), HOUSING_CATEGORICAL)],
+        verbose_feature_names_out=False,
+    )
