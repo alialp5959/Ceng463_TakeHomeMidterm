@@ -1,0 +1,13 @@
+\begin{tabular}{llrrrr}
+\toprule
+ &  & MDI share & MDI rank (of 22) & permutation PR-AUC drop & permutation rank (of 22) \\
+model & feature &  &  &  &  \\
+\midrule
+\multirow[t]{2}{*}{RandomForest} & noise\_continuous & 0.0729 & 4 & 0.0019 & 12 \\
+ & noise\_binary & 0.0110 & 22 & 0.0012 & 14 \\
+\cline{1-6}
+\multirow[t]{2}{*}{GradientBoosting} & noise\_continuous & 0.0101 & 9 & -0.0004 & 21 \\
+ & noise\_binary & 0.0000 & 18 & 0.0000 & 16 \\
+\cline{1-6}
+\bottomrule
+\end{tabular}

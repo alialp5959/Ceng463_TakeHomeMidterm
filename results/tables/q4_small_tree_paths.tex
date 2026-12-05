@@ -1,0 +1,15 @@
+\begin{tabular}{lllrrrr}
+\toprule
+ & rule & prediction & train\_n & train\_pct\_yes & val\_n & val\_pct\_yes \\
+path &  &  &  &  &  &  \\
+\midrule
+1 & nr.employed <= 5087.650  AND  contacted\_before <= 0.500  AND  contact in \{cellular\} & yes & 1884 & 37.74 & 628 & 38.22 \\
+2 & nr.employed <= 5087.650  AND  contacted\_before <= 0.500  AND  contact in \{telephone\} & yes & 352 & 23.01 & 120 & 17.50 \\
+3 & nr.employed <= 5087.650  AND  contacted\_before > 0.500  AND  campaign <= 7.500 & yes & 757 & 70.28 & 243 & 71.19 \\
+4 & nr.employed <= 5087.650  AND  contacted\_before > 0.500  AND  campaign > 7.500 & no & 2 & 0.00 & 1 & 0.00 \\
+5 & nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  day\_of\_week in \{fri, mon\} & yes & 802 & 12.59 & 274 & 13.14 \\
+6 & nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  day\_of\_week in \{thu, tue, wed\} & yes & 825 & 27.03 & 268 & 33.58 \\
+7 & nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  cons.price.idx <= 93.956 & no & 12826 & 6.79 & 4280 & 6.75 \\
+8 & nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  cons.price.idx > 93.956 & no & 7257 & 3.64 & 2421 & 3.26 \\
+\bottomrule
+\end{tabular}

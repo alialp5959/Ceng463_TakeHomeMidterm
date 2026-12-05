@@ -1,0 +1,55 @@
+{
+  "DecisionTree": {
+    "ccp_alpha": 0.0001,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": 6,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "random_state": 42,
+    "splitter": "best"
+  },
+  "RandomForest": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 12,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "AdaBoost": {
+    "learning_rate": 1.0,
+    "n_estimators": 1,
+    "random_state": 42,
+    "estimator__max_depth": 1,
+    "estimator__class_weight": "balanced"
+  },
+  "GradientBoosting": {
+    "class_weight": "balanced",
+    "learning_rate": 0.03,
+    "max_depth": 5,
+    "min_samples_leaf": 1,
+    "n_estimators": 1,
+    "random_state": 42,
+    "subsample": 1.0
+  },
+  "_selection_metric": "mean 5-fold stratified CV macro-F1 on the training set"
+}

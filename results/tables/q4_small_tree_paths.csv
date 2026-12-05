@@ -1,0 +1,9 @@
+path,rule,prediction,train_n,train_pct_yes,val_n,val_pct_yes
+1,nr.employed <= 5087.650  AND  contacted_before <= 0.500  AND  contact in {cellular},yes,1884,37.738853503184714,628,38.21656050955414
+2,nr.employed <= 5087.650  AND  contacted_before <= 0.500  AND  contact in {telephone},yes,352,23.011363636363637,120,17.5
+3,nr.employed <= 5087.650  AND  contacted_before > 0.500  AND  campaign <= 7.500,yes,757,70.2774108322325,243,71.19341563786008
+4,nr.employed <= 5087.650  AND  contacted_before > 0.500  AND  campaign > 7.500,no,2,0.0,1,0.0
+5,"nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  day_of_week in {fri, mon}",yes,802,12.593516209476311,274,13.138686131386862
+6,"nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  day_of_week in {thu, tue, wed}",yes,825,27.03030303030303,268,33.582089552238806
+7,nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  cons.price.idx <= 93.956,no,12826,6.790893497583035,4280,6.752336448598132
+8,nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  cons.price.idx > 93.956,no,7257,3.6378668871434474,2421,3.2631144155307727
