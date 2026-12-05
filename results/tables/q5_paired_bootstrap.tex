@@ -1,0 +1,23 @@
+\begin{tabular}{lllrrrrrrrr}
+\toprule
+ &  &  & Δ macro-F1 (A−B) & 95\% CI low & 95\% CI high & P(Δ>0) macro-F1 & Δ PR-AUC (A−B) & PR-AUC CI low & PR-AUC CI high & P(Δ>0) PR-AUC \\
+source & model A & model B &  &  &  &  &  &  &  &  \\
+\midrule
+OOF (train) & RandomForest & LogReg & 0.0040 & 0.0001 & 0.0078 & 0.9795 & 0.0120 & 0.0036 & 0.0203 & 0.9985 \\
+\cline{1-11} \cline{2-11}
+validation & RandomForest & LogReg & 0.0061 & -0.0018 & 0.0145 & 0.9370 & 0.0040 & -0.0089 & 0.0168 & 0.7320 \\
+\cline{1-11} \cline{2-11}
+OOF (train) & RandomForest & CategoricalNB & 0.0080 & 0.0037 & 0.0122 & 1.0000 & 0.0407 & 0.0303 & 0.0505 & 1.0000 \\
+\cline{1-11} \cline{2-11}
+validation & RandomForest & CategoricalNB & 0.0183 & 0.0111 & 0.0259 & 1.0000 & 0.0288 & 0.0102 & 0.0471 & 0.9985 \\
+\cline{1-11} \cline{2-11}
+OOF (train) & RandomForest & AdaBoost & 0.0004 & -0.0031 & 0.0040 & 0.5700 & -0.0008 & -0.0066 & 0.0059 & 0.4110 \\
+\cline{1-11} \cline{2-11}
+validation & RandomForest & AdaBoost & -0.0073 & -0.0136 & -0.0008 & 0.0140 & -0.0091 & -0.0208 & 0.0022 & 0.0565 \\
+\cline{1-11} \cline{2-11}
+OOF (train) & RandomForest & GradientBoosting & 0.0015 & -0.0015 & 0.0045 & 0.8360 & -0.0017 & -0.0066 & 0.0031 & 0.2310 \\
+\cline{1-11} \cline{2-11}
+validation & RandomForest & GradientBoosting & 0.0023 & -0.0013 & 0.0060 & 0.8845 & -0.0067 & -0.0146 & 0.0008 & 0.0465 \\
+\cline{1-11} \cline{2-11}
+\bottomrule
+\end{tabular}

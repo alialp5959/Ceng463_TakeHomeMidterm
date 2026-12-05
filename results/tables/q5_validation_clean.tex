@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & macro\_f1 & pr\_auc & roc\_auc & accuracy & threshold & fit\_time\_s (incl. threshold CV) & inference\_ms\_per\_1k\_rows \\
+\midrule
+LogReg & 0.7032 & 0.4515 & 0.8019 & 0.8791 & 0.2500 & 2.5011 & 4.3999 \\
+CategoricalNB & 0.6910 & 0.4267 & 0.7899 & 0.8673 & 0.8300 & 1.4690 & 4.7982 \\
+RandomForest & 0.7093 & 0.4555 & 0.8083 & 0.8685 & 0.2000 & 9.6908 & 18.4712 \\
+AdaBoost & 0.7166 & 0.4646 & 0.8105 & 0.8815 & 0.3100 & 21.1782 & 20.5725 \\
+GradientBoosting & 0.7069 & 0.4622 & 0.8079 & 0.8661 & 0.1700 & 23.2191 & 6.5215 \\
+\bottomrule
+\end{tabular}

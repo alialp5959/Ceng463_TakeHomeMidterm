@@ -1,0 +1,41 @@
+analysis,normalization,winner,runner-up
+base weights,minmax,LogReg,AdaBoost
+performance weight x0.5,minmax,LogReg,CategoricalNB
+performance weight x1.5,minmax,AdaBoost,RandomForest
+ranking weight x0.5,minmax,LogReg,AdaBoost
+ranking weight x1.5,minmax,LogReg,AdaBoost
+robustness weight x0.5,minmax,LogReg,RandomForest
+robustness weight x1.5,minmax,AdaBoost,LogReg
+interpretability weight x0.5,minmax,AdaBoost,RandomForest
+interpretability weight x1.5,minmax,LogReg,AdaBoost
+training_cost weight x0.5,minmax,LogReg,AdaBoost
+training_cost weight x1.5,minmax,LogReg,AdaBoost
+inference_cost weight x0.5,minmax,AdaBoost,LogReg
+inference_cost weight x1.5,minmax,LogReg,AdaBoost
+simplicity weight x0.5,minmax,AdaBoost,LogReg
+simplicity weight x1.5,minmax,LogReg,AdaBoost
+base weights,ratio,LogReg,CategoricalNB
+performance weight x0.5,ratio,LogReg,CategoricalNB
+performance weight x1.5,ratio,LogReg,CategoricalNB
+ranking weight x0.5,ratio,LogReg,CategoricalNB
+ranking weight x1.5,ratio,LogReg,CategoricalNB
+robustness weight x0.5,ratio,LogReg,CategoricalNB
+robustness weight x1.5,ratio,LogReg,CategoricalNB
+interpretability weight x0.5,ratio,LogReg,CategoricalNB
+interpretability weight x1.5,ratio,LogReg,CategoricalNB
+training_cost weight x0.5,ratio,LogReg,CategoricalNB
+training_cost weight x1.5,ratio,LogReg,CategoricalNB
+inference_cost weight x0.5,ratio,LogReg,CategoricalNB
+inference_cost weight x1.5,ratio,LogReg,CategoricalNB
+simplicity weight x0.5,ratio,LogReg,CategoricalNB
+simplicity weight x1.5,ratio,LogReg,CategoricalNB
+scenario: performance only,minmax,RandomForest,AdaBoost
+scenario: performance only,ratio,RandomForest,AdaBoost
+scenario: performance + ranking,minmax,RandomForest,AdaBoost
+scenario: performance + ranking,ratio,GradientBoosting,AdaBoost
+scenario: deployment (cost + robustness),minmax,CategoricalNB,AdaBoost
+scenario: deployment (cost + robustness),ratio,LogReg,CategoricalNB
+scenario: regulated / explainability,minmax,LogReg,RandomForest
+scenario: regulated / explainability,ratio,LogReg,CategoricalNB
+scenario: equal weights,minmax,LogReg,CategoricalNB
+scenario: equal weights,ratio,LogReg,CategoricalNB
