@@ -3,13 +3,13 @@
  & rule & prediction & train\_n & train\_pct\_yes & val\_n & val\_pct\_yes \\
 path &  &  &  &  &  &  \\
 \midrule
-1 & nr.employed <= 5087.650  AND  contacted\_before <= 0.500  AND  contact in \{cellular\} & yes & 1884 & 37.74 & 628 & 38.22 \\
-2 & nr.employed <= 5087.650  AND  contacted\_before <= 0.500  AND  contact in \{telephone\} & yes & 352 & 23.01 & 120 & 17.50 \\
-3 & nr.employed <= 5087.650  AND  contacted\_before > 0.500  AND  campaign <= 7.500 & yes & 757 & 70.28 & 243 & 71.19 \\
-4 & nr.employed <= 5087.650  AND  contacted\_before > 0.500  AND  campaign > 7.500 & no & 2 & 0.00 & 1 & 0.00 \\
-5 & nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  day\_of\_week in \{fri, mon\} & yes & 802 & 12.59 & 274 & 13.14 \\
-6 & nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  day\_of\_week in \{thu, tue, wed\} & yes & 825 & 27.03 & 268 & 33.58 \\
-7 & nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  cons.price.idx <= 93.956 & no & 12826 & 6.79 & 4280 & 6.75 \\
-8 & nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  cons.price.idx > 93.956 & no & 7257 & 3.64 & 2421 & 3.26 \\
+1 & nr.employed <= 5087.650  AND  poutcome in \{failure, nonexistent\}  AND  euribor3m <= 0.738 & no & 645 & 45.12 & 221 & 37.10 \\
+2 & nr.employed <= 5087.650  AND  poutcome in \{failure, nonexistent\}  AND  euribor3m > 0.738 & no & 1672 & 32.36 & 547 & 35.28 \\
+3 & nr.employed <= 5087.650  AND  poutcome in \{success\}  AND  emp.var.rate <= -2.350 & yes & 289 & 63.32 & 85 & 71.76 \\
+4 & nr.employed <= 5087.650  AND  poutcome in \{success\}  AND  emp.var.rate > -2.350 & yes & 389 & 79.43 & 139 & 70.50 \\
+5 & nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  euribor3m <= 1.525 & no & 1486 & 17.16 & 480 & 21.04 \\
+6 & nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  euribor3m > 1.525 & no & 141 & 48.94 & 62 & 40.32 \\
+7 & nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  month in \{apr, aug, dec, jul, jun, mar, may, nov\} & no & 20052 & 5.56 & 6679 & 5.32 \\
+8 & nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  month in \{oct, sep\} & yes & 31 & 64.52 & 22 & 59.09 \\
 \bottomrule
 \end{tabular}

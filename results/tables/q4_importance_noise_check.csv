@@ -1,5 +1,5 @@
 model,feature,MDI share,MDI rank (of 22),permutation PR-AUC drop,permutation rank (of 22)
-RandomForest,noise_continuous,0.07288736978382404,4,0.0018639522397394192,12
-RandomForest,noise_binary,0.010985295144166393,22,0.001152584933309958,14
-GradientBoosting,noise_continuous,0.01009118429442352,9,-0.00038830837644721614,21
-GradientBoosting,noise_binary,0.0,18,0.0,16
+RandomForest,noise_continuous,0.03556378458785178,10,0.0004156245259549496,19
+RandomForest,noise_binary,0.004295387303173922,21,0.00011075033757687591,20
+GradientBoosting,noise_continuous,0.012562419260518825,10,0.003384355578122272,12
+GradientBoosting,noise_binary,0.0005695394390996612,19,-0.00011326954163312086,20

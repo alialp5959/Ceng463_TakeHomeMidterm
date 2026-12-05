@@ -1,13 +1,13 @@
 {
   "DecisionTree": {
-    "ccp_alpha": 0.0001,
-    "class_weight": "balanced",
+    "ccp_alpha": 0.0,
+    "class_weight": null,
     "criterion": "gini",
-    "max_depth": 6,
+    "max_depth": 12,
     "max_features": null,
     "max_leaf_nodes": null,
     "min_impurity_decrease": 0.0,
-    "min_samples_leaf": 1,
+    "min_samples_leaf": 100,
     "min_samples_split": 2,
     "min_weight_fraction_leaf": 0.0,
     "monotonic_cst": null,
@@ -17,9 +17,9 @@
   "RandomForest": {
     "bootstrap": true,
     "ccp_alpha": 0.0,
-    "class_weight": "balanced_subsample",
+    "class_weight": null,
     "criterion": "gini",
-    "max_depth": 12,
+    "max_depth": 8,
     "max_features": "sqrt",
     "max_leaf_nodes": null,
     "max_samples": null,
@@ -36,20 +36,20 @@
     "warm_start": false
   },
   "AdaBoost": {
-    "learning_rate": 1.0,
-    "n_estimators": 1,
+    "learning_rate": 0.1,
+    "n_estimators": 150,
     "random_state": 42,
-    "estimator__max_depth": 1,
-    "estimator__class_weight": "balanced"
+    "estimator__max_depth": 3,
+    "estimator__class_weight": null
   },
   "GradientBoosting": {
-    "class_weight": "balanced",
+    "class_weight": null,
     "learning_rate": 0.03,
-    "max_depth": 5,
+    "max_depth": 3,
     "min_samples_leaf": 1,
-    "n_estimators": 1,
+    "n_estimators": 200,
     "random_state": 42,
     "subsample": 1.0
   },
-  "_selection_metric": "mean 5-fold stratified CV macro-F1 on the training set"
+  "_selection_metric": "mean 5-fold stratified CV PR-AUC on the training set; threshold chosen on out-of-fold training predictions to maximise macro-F1"
 }
