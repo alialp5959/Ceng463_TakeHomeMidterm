@@ -77,10 +77,16 @@ write("q2_cv", ["Model", "Selected hyperparameters", "CV PR-AUC", "CV Macro-F1 (
 v = read("q2_validation_metrics")
 rows = []
 for _, r in v.iterrows():
-    rows.append([tex_escape(r.model), tex_escape(r.threshold), f3(r.accuracy), f3(r.macro_f1), f3(r.precision_yes),
-                 f3(r.recall_yes), f3(r.f1_no), f3(r.f1_yes), f3(r.roc_auc), f3(r.pr_auc)])
-write("q2_val", ["Model", "Threshold", "Acc.", "Macro-F1", "Prec.\\ yes", "Rec.\\ yes", "F1 no", "F1 yes", "ROC-AUC", "PR-AUC"],
-      rows, "llrrrrrrrr")
+    rows.append([tex_escape(r.model), tex_escape(r.threshold), f3(r.accuracy), f3(r.macro_f1), f3(r.precision_no), f3(r.recall_no),
+                 f3(r.f1_no), f3(r.precision_yes), f3(r.recall_yes), f3(r.f1_yes), f3(r.roc_auc), f3(r.pr_auc)])
+write("q2_val", ["Model", "Threshold", "Acc.", "Macro-F1", "Prec.\\ no", "Rec.\\ no", "F1 no", "Prec.\\ yes", "Rec.\\ yes", "F1 yes",
+                 "ROC-AUC", "PR-AUC"], rows, "llrrrrrrrrrr")
+
+ex = read("q2_error_examples")
+rows = [[r.outcome, f"{r.p_yes:.3f}", str(int(r.age)), tex_escape(r.job) if isinstance(r.job, str) else "missing", r.contact, r.month,
+         str(int(r.campaign)), r.poutcome, f"{r.euribor3m:.3f}", f"{r['nr.employed']:.0f}"] for _, r in ex.iterrows()]
+write("q2_examples", ["Type", "P(yes)", "Age", "Job", "Contact", "Month", "Calls", "poutcome", "euribor3m", "nr.employed"], rows,
+      "lrrllrrlrr")
 
 im = read("q2_imbalance_intervention")
 rows, prev = [], None
