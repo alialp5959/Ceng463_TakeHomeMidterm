@@ -170,9 +170,16 @@ Even if the code runs without errors, the following problems could make the repo
 
 \subsection{Audit of the California Housing data (Q3a)}
 
-The housing data has no duplicate rows. The only missing values are in \texttt{total\_bedrooms} (207 rows), and they are imputed inside the pipeline. The target is right-skewed (skewness 0.98) and censored: 965 rows (4.7\%) have exactly 500,001 USD, which means ``500,000 or more''. Many other values are repeated round numbers (e.g.\ 137,500 appears 122 times). \texttt{housing\_median\_age} is also capped at 52 (1,273 rows). The four count variables \texttt{total\_rooms}, \texttt{total\_bedrooms}, \texttt{population} and \texttt{households} are strongly correlated with each other (Pearson $r$ between 0.86 and 0.98). Some block groups have implausible ratios, for example up to 1,243 persons per household. I computed three per-household ratios within each row. I kept all rows and did not transform the target, so that every error is in USD. \texttt{ISLAND} has only 5 rows (2 in train, 0 in validation, 3 in test). The one-hot encoder ignores unseen categories, so it does not fail on them.
+The housing data has no duplicate rows. The only missing values are in \texttt{total\_bedrooms} (207 rows), and they are imputed inside the pipeline. The target is right-skewed (skewness 0.98, Figure~\ref{fig:q3target}) and censored: 965 rows (4.7\%) have exactly 500,001 USD, which means ``500,000 or more''. Many other values are repeated round numbers (e.g.\ 137,500 appears 122 times). \texttt{housing\_median\_age} is also capped at 52 (1,273 rows). The four count variables \texttt{total\_rooms}, \texttt{total\_bedrooms}, \texttt{population} and \texttt{households} are strongly correlated with each other (Pearson $r$ between 0.86 and 0.98). Some block groups have implausible ratios, for example up to 1,243 persons per household. I computed three per-household ratios within each row. I kept all rows and did not transform the target, so that every error is in USD. \texttt{ISLAND} has only 5 rows (2 in train, 0 in validation, 3 in test). The one-hot encoder ignores unseen categories, so it does not fail on them.
 
 The split is 60/20/20 (12,384 / 4,128 / 4,128 rows) with seed 42. I stratified on five fixed bands of \texttt{median\_income} instead of the target, so the target is not used at all for splitting.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{q3_target_distribution.pdf}
+\caption{Distribution of the housing target (left), its logarithm (middle) and the target by location (right). The spike at 500,001 USD is the censoring cap.}
+\label{fig:q3target}
+\end{figure}
 
 %=====================================================================
 \section{Methods and experimental design}
@@ -469,7 +476,7 @@ At the 0.5 threshold, this small tree reaches a validation Macro-F1 of 0.619.
 The best forest has depth 8, $\sqrt{p}$ features per split and no class weights (CV PR-AUC 0.460).
 \begin{itemize}
 \item Number of trees. Adding trees only reduces variance. The CV PR-AUC grows from 0.371 for one tree to 0.455 for 25 trees and stays at about 0.460 from 100 trees on. It never gets worse with more trees. The fold standard deviation also falls, from 0.024 to about 0.012.
-\item Depth. Deeper forests fit the training data better, but the CV score decreases after depth 8.
+\item Depth. Deeper forests fit the training data better, but the CV score decreases after depth 8 (Figure~\ref{fig:q4rfdepth}). With unlimited depth the training PR-AUC is almost 1, while the CV PR-AUC drops to 0.416.
 \end{itemize}
 Table~\ref{tab:q4corr} shows the effect of \texttt{max\_features} on validation.
 \begin{itemize}
@@ -477,6 +484,13 @@ Table~\ref{tab:q4corr} shows the effect of \texttt{max\_features} on validation.
 \item For four or more features per split, the correlation stays between 0.74 and 0.77, and the forest PR-AUC varies by less than 0.005.
 \end{itemize}
 The variance of an average of $B$ trees is $\rho\sigma^2 + \frac{1-\rho}{B}\sigma^2$, so only the first term remains for 200 trees. On this data a few macro variables dominate every tree, so random feature selection cannot decorrelate the trees much without making them too weak.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{q4_rf_depth_features.pdf}
+\caption{Random forest (200 trees): CV (solid) and training (dashed) PR-AUC against depth for each \texttt{max\_features}, without (left) and with (right) class weights.}
+\label{fig:q4rfdepth}
+\end{figure}
 
 \begin{table}[ht]
 \centering\small
@@ -564,7 +578,14 @@ MDI is also computed on the training data, so it reflects what the model memoriz
 
 \subsection{Classification errors (Q2e)}
 
-I analysed the validation errors of logistic regression at its tuned threshold (0.25). It has 450 true positives, 478 false negatives, 518 false positives and 6,789 true negatives. The ten most confident misses of each type are listed in \texttt{results/tables/q2\_error\_examples.csv}. They fall into two clear groups, and Table~\ref{tab:q2seg} shows that the same pattern holds for the whole validation set.
+I analysed the validation errors of logistic regression at its tuned threshold (0.25). It has 450 true positives, 478 false negatives, 518 false positives and 6,789 true negatives. The ten most confident misses of each type are listed in Table~\ref{tab:q2ex}. They fall into two clear groups, and Table~\ref{tab:q2seg} shows that the same pattern holds for the whole validation set.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{The ten most confident false negatives (lowest $P(\text{yes})$) and false positives (highest $P(\text{yes})$) of logistic regression on the validation set.}
+\label{tab:q2ex}
+\tbl{q2_examples}
+\end{table}
 
 \begin{enumerate}
 \item Missed subscribers in the ``bad'' period. All ten most confident false negatives were:
