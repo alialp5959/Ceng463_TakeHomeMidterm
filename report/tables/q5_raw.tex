@@ -1,0 +1,11 @@
+\begin{tabular}{lrrrrrrr}
+\toprule
+Model & CV Macro-F1 & CV PR-AUC & Robustness & Interpret.\ (1--5) & Train time (s) & Pred.\ (ms/1k) & Simplicity (1--5) \\
+\midrule
+LogReg & 0.7038 & 0.4486 & 0.931 & 5 & 2.5 & 4.4 & 5 \\
+AdaBoost & 0.7072 & 0.4605 & 0.945 & 2 & 21.2 & 20.6 & 3 \\
+RandomForest & 0.7078 & 0.4599 & 0.936 & 2 & 9.7 & 18.5 & 4 \\
+GradientBoosting & 0.7061 & 0.4622 & 0.937 & 2 & 23.2 & 6.5 & 3 \\
+CategoricalNB & 0.6997 & 0.4192 & 0.945 & 4 & 1.5 & 4.8 & 3 \\
+\bottomrule
+\end{tabular}

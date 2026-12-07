@@ -1,0 +1,11 @@
+\begin{tabular}{lccccc}
+\toprule
+Model & CV PR-AUC & Val Macro-F1 & Val accuracy & Training time (s) & Inference (ms / 1,000 rows) \\
+\midrule
+LogReg (Q2 ref.) & 0.4486 & 0.703 & 0.879 & 0.22 & 2.6 \\
+DecisionTree & 0.4302 & 0.702 & 0.877 & 0.12 & 2.0 \\
+RandomForest & 0.4599 & 0.709 & 0.868 & 1.78 & 11.3 \\
+AdaBoost & 0.4605 & 0.713 & 0.882 & 3.66 & 10.7 \\
+GradientBoosting & 0.4622 & 0.707 & 0.866 & 4.28 & 5.6 \\
+\bottomrule
+\end{tabular}

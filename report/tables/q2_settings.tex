@@ -1,0 +1,11 @@
+\begin{tabular}{llc}
+\toprule
+Model & Chosen settings & CV PR-AUC \\
+\midrule
+Dummy (most\_frequent) & - & 0.1126 \\
+LogReg & C=1, class\_weight=None, l1\_ratio=0.0 & 0.4486 \\
+kNN & n\_neighbors=301, weights=uniform & 0.4358 \\
+GaussianNB & var\_smoothing=0.01 & 0.3875 \\
+CategoricalNB & alpha=0.1, n\_bins=10 & 0.4192 \\
+\bottomrule
+\end{tabular}

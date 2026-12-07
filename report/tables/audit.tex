@@ -1,0 +1,17 @@
+\begin{tabular}{llrl}
+\toprule
+Column & Type & `unknown' values & Comment \\
+\midrule
+job & categorical & 330 & missing values \\
+education & categorical & 1,731 & missing values \\
+default & categorical & 8,597 & many missing, only 3 `yes' \\
+housing & categorical & 990 & missing values \\
+loan & categorical & 990 & missing values (same rows as housing) \\
+duration & numeric & -- & only known after the call $\rightarrow$ removed \\
+pdays & numeric & -- & 999 = never contacted before \\
+emp.var.rate & numeric & -- & very similar to euribor3m and nr.employed \\
+euribor3m & numeric & -- & very similar to emp.var.rate \\
+nr.employed & numeric & -- & very similar to emp.var.rate \\
+y & target & -- & target, 11.3\% yes \\
+\bottomrule
+\end{tabular}

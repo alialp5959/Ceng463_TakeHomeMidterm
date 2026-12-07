@@ -1,15 +1,11 @@
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrr}
 \toprule
-Feature & OLS & Ridge ($\alpha=0.316$) & Lasso ($\alpha=1$) & Lasso 1-SE ($\alpha=1000$) & VIF \\
+Feature & Linear regression & Ridge & Lasso (strong penalty) \\
 \midrule
-median\_income & 77,794 & 77,793 & 77,797 & 78,079 &  \\
-total\_rooms & 6,074 & 6,078 & 6,044 & 0 & 18.0 \\
-total\_bedrooms & -1,320 & -1,281 & -1,238 & 5,894 & 35.1 \\
-population & -44,209 & -44,195 & -44,190 & -32,390 & 6.4 \\
-households & 44,723 & 44,667 & 44,652 & 31,525 & 35.5 \\
-rooms\_per\_household & 9,082 & 9,077 & 9,075 & 5,790 &  \\
-bedrooms\_per\_room & 16,779 & 16,778 & 16,768 & 13,303 &  \\
-population\_per\_household & 930 & 928 & 927 & -0 &  \\
-ocean\_proximity\_INLAND & -52,205 & -49,222 & -34,989 & -46,030 &  \\
+median\_income & 77,794 & 77,793 & 78,079 \\
+total\_rooms & 6,074 & 6,078 & 0 \\
+total\_bedrooms & -1,320 & -1,281 & 5,894 \\
+population & -44,209 & -44,195 & -32,390 \\
+households & 44,723 & 44,667 & 31,525 \\
 \bottomrule
 \end{tabular}
