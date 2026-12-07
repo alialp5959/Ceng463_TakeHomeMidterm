@@ -1,11 +1,11 @@
-\begin{tabular}{lrrcrrrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-Model & Thr. & Macro-F1 & 95\% CI & Acc. & Prec.\ yes & Rec.\ yes & ROC-AUC & PR-AUC & Val Macro-F1 \\
+Model & Macro-F1 & Accuracy & Precision (yes) & Recall (yes) & PR-AUC \\
 \midrule
-LogReg (selected) & 0.25 & 0.713 & [0.6981, 0.7281] & 0.884 & 0.486 & 0.497 & 0.799 & 0.454 & 0.703 \\
-CategoricalNB & 0.83 & 0.703 & [0.6894, 0.7185] & 0.874 & 0.448 & 0.514 & 0.789 & 0.433 & 0.691 \\
-RandomForest & 0.20 & 0.723 & [0.7095, 0.7372] & 0.875 & 0.458 & 0.598 & 0.807 & 0.470 & 0.709 \\
-AdaBoost & 0.31 & 0.724 & [0.7094, 0.7386] & 0.886 & 0.494 & 0.533 & 0.810 & 0.471 & 0.717 \\
-GradientBoosting & 0.17 & 0.723 & [0.7089, 0.7366] & 0.874 & 0.454 & 0.605 & 0.807 & 0.476 & 0.707 \\
+LogReg (selected) & 0.713 & 0.884 & 0.486 & 0.497 & 0.454 \\
+CategoricalNB & 0.703 & 0.874 & 0.448 & 0.514 & 0.433 \\
+RandomForest & 0.723 & 0.875 & 0.458 & 0.598 & 0.470 \\
+AdaBoost & 0.724 & 0.886 & 0.494 & 0.533 & 0.471 \\
+GradientBoosting & 0.723 & 0.874 & 0.454 & 0.605 & 0.476 \\
 \bottomrule
 \end{tabular}

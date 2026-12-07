@@ -1,0 +1,11 @@
+\begin{tabular}{lll}
+\toprule
+Scenario & Winner (min--max) & Winner (ratio to best) \\
+\midrule
+Only Macro-F1 & RandomForest & RandomForest \\
+Macro-F1 + PR-AUC (equal) & RandomForest & GradientBoosting \\
+Deployment (robustness 0.3, costs 0.3, perf.\ 0.3, simpl.\ 0.1) & CategoricalNB & LogReg \\
+Explainability (interpret.\ 0.4, simpl.\ 0.2, perf.\ 0.3, robust.\ 0.1) & LogReg & LogReg \\
+All seven criteria equal & LogReg & LogReg \\
+\bottomrule
+\end{tabular}
