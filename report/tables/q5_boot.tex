@@ -1,0 +1,14 @@
+\begin{tabular}{llrcrc}
+\toprule
+Predictions & A -- B & $\Delta$ Macro-F1 & 95\% CI & $\Delta$ PR-AUC & 95\% CI \\
+\midrule
+OOF (train) & RandomForest -- LogReg & +0.0040 & [+0.0001, +0.0078] & +0.0120 & [+0.0036, +0.0203] \\
+validation & RandomForest -- LogReg & +0.0061 & [-0.0018, +0.0145] & +0.0040 & [-0.0089, +0.0168] \\
+OOF (train) & RandomForest -- CategoricalNB & +0.0080 & [+0.0037, +0.0122] & +0.0407 & [+0.0303, +0.0505] \\
+validation & RandomForest -- CategoricalNB & +0.0183 & [+0.0111, +0.0259] & +0.0288 & [+0.0102, +0.0471] \\
+OOF (train) & RandomForest -- AdaBoost & +0.0004 & [-0.0031, +0.0040] & -0.0008 & [-0.0066, +0.0059] \\
+validation & RandomForest -- AdaBoost & -0.0073 & [-0.0136, -0.0008] & -0.0091 & [-0.0208, +0.0022] \\
+OOF (train) & RandomForest -- GradientBoosting & +0.0015 & [-0.0015, +0.0045] & -0.0017 & [-0.0066, +0.0031] \\
+validation & RandomForest -- GradientBoosting & +0.0023 & [-0.0013, +0.0060] & -0.0067 & [-0.0146, +0.0008] \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,11 @@
+\begin{tabular}{lcccc}
+\toprule
+Procedure & CV ROC-AUC & CV PR-AUC & Val ROC-AUC & Val PR-AUC \\
+\midrule
+V: valid pipeline & 0.7859 $\pm$ 0.0092 & 0.4367 $\pm$ 0.0143 & 0.7977 & 0.4406 \\
+L1: scaling + selection on all rows (invalid) & 0.7857 $\pm$ 0.0092 & 0.4365 $\pm$ 0.0146 & 0.7976 & 0.4406 \\
+V2: valid, $n=500$, 2000 noise columns & 0.6562 $\pm$ 0.0620 & 0.3479 $\pm$ 0.1254 & 0.7069 & 0.3567 \\
+L2: as V2, selection on all rows (invalid) & 0.7987 $\pm$ 0.0233 & 0.5299 $\pm$ 0.0233 & 0.7798 & 0.4163 \\
+L3: valid pipeline + \texttt{duration} (invalid) & 0.9362 $\pm$ 0.0029 & 0.5853 $\pm$ 0.0169 & 0.9335 & 0.5795 \\
+\bottomrule
+\end{tabular}

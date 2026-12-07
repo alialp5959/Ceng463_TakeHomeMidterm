@@ -1,0 +1,24 @@
+\begin{tabular}{llrrrrc}
+\toprule
+Model & Intervention & Acc. & Macro-F1 & Rec.\ yes & Prec.\ yes & CV Macro-F1 \\
+\midrule
+LogReg & none & 0.902 & 0.645 & 0.228 & 0.695 & 0.6403 $\pm$ 0.0132 \\
+ & class\_weight=balanced & 0.834 & 0.682 & 0.629 & 0.364 & 0.6770 $\pm$ 0.0072 \\
+ & random oversampling & 0.836 & 0.682 & 0.623 & 0.367 & 0.6759 $\pm$ 0.0074 \\
+ & random undersampling & 0.838 & 0.684 & 0.624 & 0.369 & 0.6713 $\pm$ 0.0073 \\
+\midrule
+kNN & none & 0.897 & 0.631 & 0.211 & 0.634 & 0.6315 $\pm$ 0.0117 \\
+ & random oversampling & 0.830 & 0.676 & 0.626 & 0.355 & 0.6699 $\pm$ 0.0101 \\
+ & random undersampling & 0.819 & 0.670 & 0.650 & 0.341 & 0.6486 $\pm$ 0.0070 \\
+\midrule
+GaussianNB & none & 0.864 & 0.670 & 0.430 & 0.404 & 0.6805 $\pm$ 0.0072 \\
+ & priors=0.5/0.5 & 0.847 & 0.661 & 0.471 & 0.364 & 0.6710 $\pm$ 0.0069 \\
+ & random oversampling & 0.848 & 0.662 & 0.470 & 0.366 & 0.6718 $\pm$ 0.0078 \\
+ & random undersampling & 0.861 & 0.669 & 0.443 & 0.394 & 0.6714 $\pm$ 0.0046 \\
+\midrule
+CategoricalNB & none & 0.852 & 0.689 & 0.566 & 0.392 & 0.6912 $\pm$ 0.0081 \\
+ & priors=0.5/0.5 & 0.796 & 0.648 & 0.659 & 0.309 & 0.6476 $\pm$ 0.0086 \\
+ & random oversampling & 0.794 & 0.647 & 0.657 & 0.307 & 0.6425 $\pm$ 0.0063 \\
+ & random undersampling & 0.802 & 0.653 & 0.651 & 0.316 & 0.6425 $\pm$ 0.0043 \\
+\bottomrule
+\end{tabular}
