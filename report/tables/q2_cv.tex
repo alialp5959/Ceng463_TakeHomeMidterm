@@ -1,0 +1,11 @@
+\begin{tabular}{llcc}
+\toprule
+Model & Selected hyperparameters & CV PR-AUC & CV Macro-F1 (0.5) \\
+\midrule
+Dummy (most\_frequent) & - & 0.1126 $\pm$ 0.0001 & 0.4702 $\pm$ 0.0000 \\
+LogReg & C=1, class\_weight=None, l1\_ratio=0.0 & 0.4486 $\pm$ 0.0153 & 0.6403 $\pm$ 0.0118 \\
+kNN & n\_neighbors=301, weights=uniform & 0.4358 $\pm$ 0.0095 & 0.6315 $\pm$ 0.0104 \\
+GaussianNB & var\_smoothing=0.01 & 0.3875 $\pm$ 0.0145 & 0.6805 $\pm$ 0.0065 \\
+CategoricalNB & alpha=0.1, n\_bins=10 & 0.4192 $\pm$ 0.0119 & 0.6912 $\pm$ 0.0072 \\
+\bottomrule
+\end{tabular}

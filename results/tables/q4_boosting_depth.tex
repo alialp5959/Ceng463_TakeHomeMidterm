@@ -1,0 +1,15 @@
+\begin{tabular}{llrlrr}
+\toprule
+ &  & best n\_estimators & cv\_pr\_auc & train\_pr\_auc & cv\_macro\_f1@0.5 \\
+model & tree depth &  &  &  &  \\
+\midrule
+\multirow[t]{3}{*}{AdaBoost} & 1.000000 & 600 & 0.4296 ± 0.0121 & 0.4353 & 0.6182 \\
+ & 2.000000 & 500 & 0.4496 ± 0.0106 & 0.4568 & 0.6239 \\
+ & 3.000000 & 150 & 0.4605 ± 0.0132 & 0.4746 & 0.6360 \\
+\cline{1-6}
+\multirow[t]{3}{*}{GradientBoosting} & 2.000000 & 500 & 0.4569 ± 0.0100 & 0.4896 & 0.6375 \\
+ & 3.000000 & 200 & 0.4622 ± 0.0088 & 0.4981 & 0.6457 \\
+ & 5.000000 & 200 & 0.4570 ± 0.0138 & 0.5777 & 0.6525 \\
+\cline{1-6}
+\bottomrule
+\end{tabular}

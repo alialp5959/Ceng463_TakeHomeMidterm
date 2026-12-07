@@ -1,0 +1,15 @@
+\begin{tabular}{lllrrrr}
+\toprule
+ & rule & prediction & train\_n & train\_pct\_yes & val\_n & val\_pct\_yes \\
+path &  &  &  &  &  &  \\
+\midrule
+1 & nr.employed <= 5087.650  AND  poutcome in \{failure, nonexistent\}  AND  euribor3m <= 0.738 & no & 645 & 45.12 & 221 & 37.10 \\
+2 & nr.employed <= 5087.650  AND  poutcome in \{failure, nonexistent\}  AND  euribor3m > 0.738 & no & 1672 & 32.36 & 547 & 35.28 \\
+3 & nr.employed <= 5087.650  AND  poutcome in \{success\}  AND  emp.var.rate <= -2.350 & yes & 289 & 63.32 & 85 & 71.76 \\
+4 & nr.employed <= 5087.650  AND  poutcome in \{success\}  AND  emp.var.rate > -2.350 & yes & 389 & 79.43 & 139 & 70.50 \\
+5 & nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  euribor3m <= 1.525 & no & 1486 & 17.16 & 480 & 21.04 \\
+6 & nr.employed > 5087.650  AND  cons.conf.idx <= -46.650  AND  euribor3m > 1.525 & no & 141 & 48.94 & 62 & 40.32 \\
+7 & nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  month in \{apr, aug, dec, jul, jun, mar, may, nov\} & no & 20052 & 5.56 & 6679 & 5.32 \\
+8 & nr.employed > 5087.650  AND  cons.conf.idx > -46.650  AND  month in \{oct, sep\} & yes & 31 & 64.52 & 22 & 59.09 \\
+\bottomrule
+\end{tabular}

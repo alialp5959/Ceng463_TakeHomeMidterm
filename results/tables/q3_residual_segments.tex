@@ -1,0 +1,26 @@
+\begin{tabular}{llrrr}
+\toprule
+ & model & n & mean\_residual (bias) & MAE \\
+\midrule
+ocean\_proximity=<1H OCEAN & Ridge & 1790 & -1612 & 50580 \\
+ocean\_proximity=INLAND & Ridge & 1345 & 793 & 37003 \\
+ocean\_proximity=NEAR BAY & Ridge & 474 & 2086 & 63508 \\
+ocean\_proximity=NEAR OCEAN & Ridge & 519 & 34 & 58813 \\
+income\_band=<2 & Ridge & 479 & 757 & 39116 \\
+income\_band=2-4 & Ridge & 1996 & -1991 & 43191 \\
+income\_band=4-6 & Ridge & 1180 & -2326 & 56249 \\
+income\_band=>6 & Ridge & 473 & 11720 & 62606 \\
+capped=False & Ridge & 3905 & -5738 & 43856 \\
+capped=True & Ridge & 223 & 96837 & 133069 \\
+ocean\_proximity=<1H OCEAN & RandomForest & 1790 & -741 & 33184 \\
+ocean\_proximity=INLAND & RandomForest & 1345 & -753 & 25012 \\
+ocean\_proximity=NEAR BAY & RandomForest & 474 & -1764 & 39259 \\
+ocean\_proximity=NEAR OCEAN & RandomForest & 519 & 5070 & 39361 \\
+income\_band=<2 & RandomForest & 479 & -3812 & 26636 \\
+income\_band=2-4 & RandomForest & 1996 & -1433 & 27665 \\
+income\_band=4-6 & RandomForest & 1180 & 1756 & 37730 \\
+income\_band=>6 & RandomForest & 473 & 4376 & 41389 \\
+capped=False & RandomForest & 3905 & -4264 & 29697 \\
+capped=True & RandomForest & 223 & 72236 & 72236 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,131 @@
+{
+  "frozen_at": "2026-12-05T11:36:51+00:00",
+  "selection_rule": "highest weighted multi-criteria score with BASE_WEIGHTS and min-max normalization (5(d))",
+  "selected_model": "LogReg",
+  "base_weights": {
+    "performance": 0.3,
+    "ranking": 0.1,
+    "robustness": 0.2,
+    "interpretability": 0.15,
+    "training_cost": 0.05,
+    "inference_cost": 0.1,
+    "simplicity": 0.1
+  },
+  "interpretability_scores": {
+    "LogReg": 5,
+    "CategoricalNB": 4,
+    "RandomForest": 2,
+    "AdaBoost": 2,
+    "GradientBoosting": 2
+  },
+  "simplicity_scores": {
+    "LogReg": 5,
+    "CategoricalNB": 3,
+    "RandomForest": 4,
+    "AdaBoost": 3,
+    "GradientBoosting": 3
+  },
+  "thresholds": {
+    "LogReg": 0.25,
+    "CategoricalNB": 0.8300000000000001,
+    "RandomForest": 0.19999999999999998,
+    "AdaBoost": 0.31,
+    "GradientBoosting": 0.16999999999999998
+  },
+  "hyperparameters": {
+    "LogReg": {
+      "C": 1,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 5000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "liblinear",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "CategoricalNB": {
+      "alpha": 0.1,
+      "class_prior": null,
+      "fit_prior": true,
+      "force_alpha": true,
+      "min_categories": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        2,
+        12,
+        4,
+        8,
+        3,
+        3,
+        3,
+        3,
+        13,
+        6,
+        4
+      ]
+    },
+    "RandomForest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": 8,
+      "max_features": "sqrt",
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 200,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "AdaBoost": {
+      "estimator__ccp_alpha": 0.0,
+      "estimator__class_weight": null,
+      "estimator__criterion": "gini",
+      "estimator__max_depth": 3,
+      "estimator__max_features": null,
+      "estimator__max_leaf_nodes": null,
+      "estimator__min_impurity_decrease": 0.0,
+      "estimator__min_samples_leaf": 1,
+      "estimator__min_samples_split": 2,
+      "estimator__min_weight_fraction_leaf": 0.0,
+      "estimator__monotonic_cst": null,
+      "estimator__random_state": 42,
+      "estimator__splitter": "best",
+      "learning_rate": 0.1,
+      "n_estimators": 150,
+      "random_state": 42
+    },
+    "GradientBoosting": {
+      "class_weight": null,
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "min_samples_leaf": 1,
+      "n_estimators": 200,
+      "random_state": 42,
+      "subsample": 1.0
+    }
+  },
+  "models_fitted_on": "training partition only (24,705 rows); thresholds by 5-fold CV on it",
+  "validation_prediction_sha256": "577e85fdb7e7c221f50381816062c1a401e81270ecb8d524eb54a695303068f8"
+}
